@@ -1,5 +1,6 @@
 import Flutter
 import UIKit
+import UserNotifications
 import WidgetKit
 
 @main
@@ -8,6 +9,8 @@ import WidgetKit
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
+    // Tablo hatırlatmaları uygulama açıkken de görünsün ve dokununca tabloyu açsın.
+    UNUserNotificationCenter.current().delegate = self as? UNUserNotificationCenterDelegate
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 

@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:table_note/models/shared_row_operation.dart';
 import 'package:table_note/models/shared_tally_operation.dart';
 import 'package:table_note/models/tabel_model.dart';
+import 'package:table_note/models/table_reminder.dart';
 import 'package:table_note/models/table_sort_preference.dart';
 import 'package:table_note/models/tally_sort_preference.dart';
 import 'package:table_note/models/tally_model.dart';
@@ -22,6 +23,7 @@ class StorageService {
   static const String _lastTabKey = 'last_active_tab';
   static const String _tableSortsKey = 'table_sorts_v1';
   static const String _tallySortsKey = 'tally_sorts_v1';
+  static const String _tableRemindersKey = 'table_reminders_v1';
   static const String _sharedDisplayNameKey = 'shared_display_name';
   static const String _pendingRowChangesKey = 'pending_row_changes_v1';
   static const String _sharedTableRolesKey = 'shared_table_roles_v1';
@@ -652,6 +654,43 @@ class StorageService {
     }
   }
 
+  // Tablo hatırlatmalarını kaydet
+  static Future<bool> saveTableReminders(
+    Map<String, TableReminder> reminders,
+  ) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      return await prefs.setString(
+        _tableRemindersKey,
+        jsonEncode([
+          for (final reminder in reminders.values) reminder.toJson(),
+        ]),
+      );
+    } catch (e) {
+      debugPrint('Hatırlatmalar kaydedilirken hata oluştu: $e');
+      return false;
+    }
+  }
+
+  // Tablo hatırlatmalarını yükle; bozuk kayıtlar yok sayılır
+  static Future<Map<String, TableReminder>> loadTableReminders() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final raw = prefs.getString(_tableRemindersKey);
+      if (raw == null) return {};
+      final decoded = jsonDecode(raw);
+      if (decoded is! List) return {};
+      return {
+        for (final item in decoded)
+          if (TableReminder.fromJson(item) case final reminder?)
+            reminder.key: reminder,
+      };
+    } catch (e) {
+      debugPrint('Hatırlatmalar yüklenirken hata oluştu: $e');
+      return {};
+    }
+  }
+
   // Tüm verileri temizle
   static Future<bool> clearAllData() async {
     try {
@@ -666,6 +705,7 @@ class StorageService {
       await prefs.remove(_lastTabKey);
       await prefs.remove(_tableSortsKey);
       await prefs.remove(_tallySortsKey);
+      await prefs.remove(_tableRemindersKey);
       await prefs.remove('$_tablesKey$_legacyBackupSuffix');
       await prefs.remove('$_templatesKey$_legacyBackupSuffix');
       await prefs.remove('$_tallyTablesKey$_legacyBackupSuffix');

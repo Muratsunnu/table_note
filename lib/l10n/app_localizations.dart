@@ -74,6 +74,31 @@ class AppLocalizations {
   String get premiumImportFeature => _t('premiumImportFeature');
   String get premiumUnlimitedFeature => _t('premiumUnlimitedFeature');
   String get premiumTallyFeature => _t('premiumTallyFeature');
+  String get premiumReminderFeature => _t('premiumReminderFeature');
+  String get reminderTitle => _t('reminderTitle');
+  String get reminderChannel => _t('reminderChannel');
+  String get reminderMessage => _t('reminderMessage');
+  String get reminderMessageHint => _t('reminderMessageHint');
+  String get reminderTime => _t('reminderTime');
+  String get reminderDate => _t('reminderDate');
+  String get reminderFirstDay => _t('reminderFirstDay');
+  String get reminderOnce => _t('reminderOnce');
+  String get reminderDaily => _t('reminderDaily');
+  String get reminderWeekly => _t('reminderWeekly');
+  String get reminderMonthly => _t('reminderMonthly');
+  String get reminderFollowUpNote => _t('reminderFollowUpNote');
+  String get reminderInOneHour => _t('reminderInOneHour');
+  String get reminderTomorrowNine => _t('reminderTomorrowNine');
+  String get reminderMessageRequired => _t('reminderMessageRequired');
+  String reminderDefaultTable(String name) =>
+      _t('reminderDefaultTable').replaceAll('{name}', name);
+  String reminderDefaultTally(String name) =>
+      _t('reminderDefaultTally').replaceAll('{name}', name);
+  String get reminderPast => _t('reminderPast');
+  String get reminderDelete => _t('reminderDelete');
+  String get reminderSaved => _t('reminderSaved');
+  String get reminderDeleted => _t('reminderDeleted');
+  String get reminderPermissionDenied => _t('reminderPermissionDenied');
   String get premiumExportFeature => _t('premiumExportFeature');
   String get privacyPolicy => _t('privacyPolicy');
   String get termsOfUse => _t('termsOfUse');
@@ -735,6 +760,29 @@ class AppLocalizations {
     'premiumImportFeature': 'CSV\'den içe aktar',
     'premiumUnlimitedFeature': 'Sınırsız tablo, çetele, şablon',
     'premiumTallyFeature': 'Çetele özeti ve sıralama',
+    'premiumReminderFeature': 'Tabloya özel hatırlatma',
+    'reminderTitle': 'Hatırlatma',
+    'reminderChannel': 'Hatırlatmalar',
+    'reminderMessage': 'Bildirimde ne yazsın?',
+    'reminderMessageHint': 'Örn. Kira ödemesini kontrol et',
+    'reminderTime': 'Saat',
+    'reminderDate': 'Tarih',
+    'reminderFirstDay': 'İlk gün',
+    'reminderOnce': 'Bir kez',
+    'reminderDaily': 'Her gün',
+    'reminderWeekly': 'Her hafta',
+    'reminderMonthly': 'Her ay',
+    'reminderFollowUpNote': 'Açılmazsa 1 saat arayla 3 kez daha hatırlatılır.',
+    'reminderPast': 'Bu zaman geçti.',
+    'reminderDefaultTable': '{name} tablonu doldurmayı unutma.',
+    'reminderDefaultTally': '{name} çeteleni doldurmayı unutma.',
+    'reminderInOneHour': '1 saat sonra',
+    'reminderTomorrowNine': 'Yarın 09:00',
+    'reminderMessageRequired': 'Önce hatırlatma metni yaz.',
+    'reminderDelete': 'Hatırlatmayı sil',
+    'reminderSaved': 'Hatırlatma kuruldu',
+    'reminderDeleted': 'Hatırlatma silindi',
+    'reminderPermissionDenied': 'Bildirim izni kapalı.',
     'premiumExportFeature': 'Sadece istediğini PDF/CSV yap',
     'privacyPolicy': 'Gizlilik Politikası',
     'termsOfUse': 'Kullanım Koşulları',
@@ -1369,6 +1417,30 @@ class AppLocalizations {
     'premiumImportFeature': 'Import from CSV',
     'premiumUnlimitedFeature': 'Unlimited tables, tallies, templates',
     'premiumTallyFeature': 'Tally overview and sorting',
+    'premiumReminderFeature': 'Reminders for each table',
+    'reminderTitle': 'Reminder',
+    'reminderChannel': 'Reminders',
+    'reminderMessage': 'Notification text',
+    'reminderMessageHint': 'e.g. Check the rent payment',
+    'reminderTime': 'Time',
+    'reminderDate': 'Date',
+    'reminderFirstDay': 'First day',
+    'reminderOnce': 'Once',
+    'reminderDaily': 'Daily',
+    'reminderWeekly': 'Weekly',
+    'reminderMonthly': 'Monthly',
+    'reminderFollowUpNote':
+        'If it isn\'t opened, it repeats 3 times, an hour apart.',
+    'reminderPast': 'This time has passed.',
+    'reminderDefaultTable': 'Don\'t forget to fill in your {name} table.',
+    'reminderDefaultTally': 'Don\'t forget to fill in your {name} tally.',
+    'reminderInOneHour': 'In 1 hour',
+    'reminderTomorrowNine': 'Tomorrow 9:00',
+    'reminderMessageRequired': 'Write the reminder text first.',
+    'reminderDelete': 'Delete reminder',
+    'reminderSaved': 'Reminder set',
+    'reminderDeleted': 'Reminder deleted',
+    'reminderPermissionDenied': 'Notifications are turned off.',
     'premiumExportFeature': 'Export only what you need',
     'privacyPolicy': 'Privacy Policy',
     'termsOfUse': 'Terms of Use',

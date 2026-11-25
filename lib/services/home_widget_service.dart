@@ -74,6 +74,9 @@ class HomeWidgetService extends ChangeNotifier with WidgetsBindingObserver {
     notifyListeners();
   }
 
+  /// Bildirime dokunulunca da widget'la aynı yoldan tablo açılır.
+  void openLink(Uri uri) => _accept(uri);
+
   void consume(HomeWidgetRequest request) {
     if (identical(pending, request)) pending = null;
   }

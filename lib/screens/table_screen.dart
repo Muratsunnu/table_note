@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/table_provider.dart';
@@ -10,6 +11,8 @@ import '../widgets/compact_layout.dart';
 import '../widgets/edit_access.dart';
 import '../widgets/leave_shared_table.dart';
 import '../widgets/share_table_sheet.dart';
+import '../widgets/table_reminder_sheet.dart';
+import '../services/reminder_service.dart';
 import '../widgets/shared_sync_indicator.dart';
 import '../widgets/table_list_widget.dart';
 import '../models/overview_grid.dart';
@@ -368,6 +371,8 @@ class _TableScreenState extends State<TableScreen> {
                       isTally: false,
                     ),
                   ),
+                if (table != null)
+                  _reminderButton(kind: 'table', tableId: table.id),
                 // İndirme değil paylaşma: çoğu kişi dosyayı cihazına almak
                 // değil birine göndermek istiyor. Yalnızca görüntüleme
                 // yetkisiyle katılan kişi tabloyu dosya olarak dağıtamaz.
@@ -412,6 +417,56 @@ class _TableScreenState extends State<TableScreen> {
     );
   }
 
+  /// Tabloya özel hatırlatma. Ücretsiz kullanıcı Premium kâğıdını görür;
+  /// bildirim izni ilk dokunuşta istenir.
+  Widget _reminderButton({required String kind, required String tableId}) {
+    final loc = AppLocalizations.of(context);
+    final isPremium = context.watch<SubscriptionProvider>().isPremium;
+    final active =
+        context.watch<ReminderService>().reminderFor(kind, tableId) != null;
+    return IconButton(
+      key: const ValueKey('table-reminder'),
+      tooltip: loc.reminderTitle,
+      icon: PremiumFeatureIcon(
+        icon: active
+            ? Icons.notifications_active_rounded
+            : Icons.notifications_none_rounded,
+        locked: !isPremium,
+      ),
+      onPressed: () => _openReminder(kind, tableId, isPremium),
+    );
+  }
+
+  Future<void> _openReminder(
+    String kind,
+    String tableId,
+    bool isPremium,
+  ) async {
+    if (!isPremium) {
+      showPremiumFeatureSheet(context, PremiumFeature.reminder);
+      return;
+    }
+    final reminders = context.read<ReminderService>();
+    final allowed = await reminders.requestPermission();
+    if (!mounted) return;
+    // Geliştirme derlemesinde izin verilmese de ayar ekranı açılır ki
+    // simülatörde akış denenebilsin; mağaza sürümünde etkisi yoktur.
+    if (!allowed && !kDebugMode) {
+      final loc = AppLocalizations.of(context);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(loc.reminderPermissionDenied),
+          action: SnackBarAction(
+            label: loc.settings,
+            onPressed: reminders.openSettings,
+          ),
+        ),
+      );
+      return;
+    }
+    await TableReminderSheet.show(context, kind: kind, tableId: tableId);
+  }
+
   // ============== ÇETELE TAB ==============
 
   PreferredSizeWidget _buildTallyAppBar() {
@@ -442,6 +497,8 @@ class _TableScreenState extends State<TableScreen> {
                       isTally: true,
                     ),
                   ),
+                if (tally != null)
+                  _reminderButton(kind: 'tally', tableId: tally.id),
                 if (provider.canExportCurrent)
                   IconButton(
                     key: const ValueKey('share-file'),

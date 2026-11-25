@@ -22,6 +22,7 @@ import 'widgets/auth_callback_router.dart';
 import 'widgets/launch_intro.dart';
 import 'services/home_widget_service.dart';
 import 'services/shared_sync_service.dart';
+import 'services/reminder_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -132,6 +133,17 @@ class TableNoteRoot extends StatelessWidget {
             subscription!.updateAuth(auth);
             return subscription;
           },
+        ),
+        // Premium'u izlediği için abonelikten sonra kurulur.
+        ChangeNotifierProvider(
+          lazy: false,
+          create: (context) => ReminderService(
+            tables: context.read<TableProvider>(),
+            tallies: context.read<TallyProvider>(),
+            subscription: context.read<SubscriptionProvider>(),
+            locale: context.read<LocaleProvider>(),
+            widgets: context.read<HomeWidgetService>(),
+          ),
         ),
       ],
       child: TableNoteApp(showOnboarding: showOnboarding, playIntro: playIntro),
