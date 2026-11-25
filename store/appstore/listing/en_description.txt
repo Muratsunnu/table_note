@@ -10,6 +10,7 @@ BUILD YOUR OWN TABLE
 TALLY AND ATTENDANCE
 • Staff attendance, daily wages, overtime and roll call
 • Mark each day: present, absent, on leave…
+• Long-press a marked day and drag to fill the days next to it
 • Define your own statuses
 
 ADD BY VOICE (Premium)

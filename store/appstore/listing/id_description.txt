@@ -10,6 +10,7 @@ BUAT TABEL SENDIRI
 CATATAN DAN ABSENSI
 • Absensi karyawan, upah harian, lembur, dan apel
 • Tandai setiap hari: hadir, tidak hadir, cuti…
+• Tekan lama hari yang sudah ditandai lalu geser untuk mengisi hari di sebelahnya
 • Atur status sendiri
 
 INPUT SUARA (Premium)

@@ -10,6 +10,7 @@ MONTE SUA TABELA
 CONTROLE DE PRESENÇA
 • Presença da equipe, diárias, horas extras e chamada
 • Marque cada dia: presente, ausente, de folga…
+• Toque e segure um dia marcado e arraste para preencher os dias ao lado
 • Defina seus próprios status
 
 REGISTRO POR VOZ (Premium)

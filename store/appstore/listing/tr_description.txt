@@ -10,6 +10,7 @@ KENDİ TABLONU KUR
 ÇETELE VE PUANTAJ
 • İşçi puantajı, yevmiye, mesai, yoklama ve devam takibi
 • Her gün için durumu işaretle: geldi, gelmedi, izinli…
+• Dolu bir güne basılı tutup kaydır, yan günler aynı durumla dolsun
 • Durumları kendin belirle
 
 SESLE KAYIT (Premium)

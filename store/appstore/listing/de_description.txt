@@ -10,6 +10,7 @@ EIGENE TABELLE ERSTELLEN
 STRICHLISTE UND ANWESENHEIT
 • Anwesenheit, Tagelohn, Überstunden und Appell
 • Jeden Tag markieren: anwesend, abwesend, im Urlaub…
+• Einen markierten Tag gedrückt halten und ziehen – die Nachbartage füllen sich mit
 • Eigene Status festlegen
 
 PER SPRACHE ERFASSEN (Premium)

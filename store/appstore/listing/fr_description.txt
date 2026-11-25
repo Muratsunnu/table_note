@@ -10,6 +10,7 @@ CRÉEZ VOTRE TABLEAU
 POINTAGE ET PRÉSENCES
 • Présence du personnel, salaire journalier, heures supplémentaires et appel
 • Marquez chaque jour : présent, absent, en congé…
+• Appuyez longuement sur un jour marqué et faites glisser pour remplir les jours voisins
 • Définissez vos propres statuts
 
 SAISIE VOCALE (Premium)

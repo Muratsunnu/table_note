@@ -10,6 +10,7 @@ CREA TU PROPIA TABLA
 CONTROL Y ASISTENCIA
 • Asistencia del personal, jornales, horas extra y pase de lista
 • Marca cada día: presente, ausente, de permiso…
+• Mantén pulsado un día marcado y desliza para completar los días contiguos
 • Define tus propios estados
 
 REGISTRO POR VOZ (Premium)
