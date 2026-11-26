@@ -20,6 +20,9 @@ CADANGKAN DAN BAGIKAN (Premium)
 • Cadangkan tabel ke cloud, ganti HP pun tidak ada yang hilang
 • Bagikan tabel ke tim dan isi bersama
 
+PENGINGAT (Premium)
+• Pasang pengingat untuk tiap tabel: jam, pesan dan pengulangan (sekali, harian, mingguan, bulanan)
+
 LAPORAN DAN WIDGET
 • Laporan PDF A4 siap cetak dan file CSV yang bisa dibuka di Excel
 • Kirim PDF hanya untuk catatan yang kamu perlukan atau absensi sebulan satu karyawan (Premium)

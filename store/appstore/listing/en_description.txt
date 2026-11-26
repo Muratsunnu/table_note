@@ -20,6 +20,9 @@ BACK UP AND SHARE (Premium)
 • Back up your tables to the cloud, so a new phone loses nothing
 • Share a table with your team and add records together
 
+REMINDERS (Premium)
+• Set a reminder for each table: time, message and repeat (once, daily, weekly, monthly)
+
 REPORTS AND WIDGET
 • Print-ready A4 PDF reports and CSV files that open in Excel
 • Send only the records you need, or one worker's month, as a PDF (Premium)

@@ -20,6 +20,9 @@ YEDEKLE VE PAYLAŞ (Premium)
 • Tablolarını buluta yedekle, telefon değişse de kaybolmasın
 • Tabloyu ekibinle paylaş, aynı tabloya birlikte kayıt girin
 
+HATIRLATMA (Premium)
+• Her tabloya kendi bildirimini kur: saat, mesaj ve tekrar (bir kez, her gün, her hafta, her ay)
+
 RAPOR VE WIDGET
 • Yazıcıya uygun A4 PDF rapor ve Excel'de açılan CSV dosyası
 • Sadece istediğin kayıtları ya da bir işçinin ayını PDF olarak gönder (Premium)

@@ -20,6 +20,9 @@ SAUVEGARDE ET PARTAGE (Premium)
 • Sauvegardez vos tableaux dans le cloud, rien ne se perd en changeant de téléphone
 • Partagez un tableau avec votre équipe et saisissez ensemble
 
+RAPPELS (Premium)
+• Un rappel pour chaque tableau : heure, message et répétition (une fois, chaque jour, chaque semaine, chaque mois)
+
 RAPPORTS ET WIDGET
 • Rapports PDF A4 prêts à imprimer et fichiers CSV qui s'ouvrent dans Excel
 • Envoyez en PDF uniquement les entrées voulues ou le mois d'un employé (Premium)

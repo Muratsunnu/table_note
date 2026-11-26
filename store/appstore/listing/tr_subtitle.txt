@@ -1,1 +1,1 @@
-Gelir gider, yoklama, stok
+Çetele, gelir gider, yoklama

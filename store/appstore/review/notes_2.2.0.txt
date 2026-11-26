@@ -1,0 +1,26 @@
+Hello, this note lists every feature in Table Note 2.2.0. Nothing is hidden, nothing is downloaded or unlocked remotely, and there is no server-side switch that changes the app after review.
+
+DEMO ACCOUNTS (Settings > Sign in > Email)
+1) Free account: muratstudioapp@gmail.com (password in the Password field). Use it to test the Premium purchase.
+2) Premium account: muratsunnu.dev@gmail.com (same password). Premium is already active, so you can see every Premium feature without buying.
+The app also works fully without an account.
+
+FREE FEATURES
+- Tables: tap + > Table, pick columns (text, number, date, time, row no, phone, fixed value, formula) or start from a template.
+- Totals and remaining amounts are calculated automatically.
+- Search, filter and sort inside a table.
+- Tally / attendance: tap + > Tally, mark each day (present, absent, leave...). Long-press a filled day and drag to fill the next days.
+- PDF report and CSV export: share button in a table.
+- Home screen widget showing a table summary.
+- Limits: 5 tables, 5 tallies, 3 templates.
+
+PREMIUM FEATURES (monthly or yearly auto-renewable subscription, Settings > Premium)
+- Unlimited tables, tallies and templates.
+- Voice entry: microphone button in a table, say the column and the value.
+- Cloud backup: Settings > Backup (requires sign-in).
+- Shared tables: share button > Invite, edit the same table together.
+- Selective PDF/CSV and CSV import.
+- Tally summary.
+- NEW in 2.2.0, table reminders: bell button in a table's top bar. Choose the time, text and repeat (once, daily, weekly, monthly). If the app is not opened, the reminder repeats up to 3 times, one hour apart. Tapping the notification opens that table. Notification permission is asked only on the first tap of the bell.
+
+Thank you.

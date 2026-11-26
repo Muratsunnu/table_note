@@ -20,6 +20,9 @@ SICHERN UND TEILEN (Premium)
 • Tabellen in der Cloud sichern, auch beim Handywechsel geht nichts verloren
 • Tabelle mit dem Team teilen und gemeinsam erfassen
 
+ERINNERUNGEN (Premium)
+• Für jede Tabelle eine eigene Erinnerung: Uhrzeit, Text und Wiederholung (einmal, täglich, wöchentlich, monatlich)
+
 BERICHTE UND WIDGET
 • Druckfertige A4-PDF-Berichte und CSV-Dateien, die sich in Excel öffnen lassen
 • Nur die gewünschten Einträge oder den Monat eines Mitarbeiters als PDF senden (Premium)

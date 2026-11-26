@@ -20,6 +20,9 @@ BACKUP E COMPARTILHAMENTO (Premium)
 • Faça backup das tabelas na nuvem; trocar de celular não apaga nada
 • Compartilhe uma tabela com a equipe e registrem juntos
 
+LEMBRETES (Premium)
+• Crie um lembrete para cada tabela: horário, mensagem e repetição (uma vez, diária, semanal, mensal)
+
 RELATÓRIOS E WIDGET
 • Relatórios em PDF A4 prontos para imprimir e arquivos CSV que abrem no Excel
 • Envie em PDF só os registros que quiser ou o mês de um funcionário (Premium)
