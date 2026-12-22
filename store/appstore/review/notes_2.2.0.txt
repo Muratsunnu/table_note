@@ -1,26 +1,31 @@
-Hello, this note lists every feature in Table Note 2.2.0. Nothing is hidden, nothing is downloaded or unlocked remotely, and there is no server-side switch that changes the app after review.
+Hello, thank you for reviewing Table Note 2.2.0 (build 16).
 
-DEMO ACCOUNTS (Settings > Sign in > Email)
-1) Free account: muratstudioapp@gmail.com (password in the Password field). Use it to test the Premium purchase.
-2) Premium account: muratsunnu.dev@gmail.com (same password). Premium is already active, so you can see every Premium feature without buying.
-The app also works fully without an account.
+CHANGE FOR GUIDELINE 5.1.1(v)
+Buying or restoring Premium no longer requires an account. Without an account the purchase works on this device. Creating an account is optional: it only lets Premium work on the user's other devices (link "Create an account to use Premium on other devices" on the Premium screen, or Settings > Account).
+
+DEMO ACCOUNTS (optional, Settings > Account > Email)
+1) Free account: muratstudioapp@gmail.com (password in the Password field).
+2) Premium account: muratsunnu.dev@gmail.com (same password). We granted it complimentary Premium on our server, without an in-app purchase, so all Premium features can be seen without buying.
+You can also test everything, including the purchase, without signing in.
 
 FREE FEATURES
-- Tables: tap + > Table, pick columns (text, number, date, time, row no, phone, fixed value, formula) or start from a template.
-- Totals and remaining amounts are calculated automatically.
+- Tables with typed columns (text, number, date, time, row number, phone, fixed value, formula), or start from a template. Totals are calculated automatically.
 - Search, filter and sort inside a table.
-- Tally / attendance: tap + > Tally, mark each day (present, absent, leave...). Long-press a filled day and drag to fill the next days.
-- PDF report and CSV export: share button in a table.
-- Home screen widget showing a table summary.
-- Limits: 5 tables, 5 tallies, 3 templates.
+- Tally / attendance sheets.
+- Zoomable overview of a table or tally (expand button in the top bar).
+- Join a shared table with a code (side menu > Join a table).
+- PDF and CSV export, home screen widget.
+- Limits: 5 tables, 5 tallies, 3 templates. Devices that already had data from a version before these limits keep no limits on tables, tallies and templates.
 
-PREMIUM FEATURES (monthly or yearly auto-renewable subscription, Settings > Premium)
+PREMIUM (monthly or yearly auto-renewable subscription, Settings > Table Note Premium)
 - Unlimited tables, tallies and templates.
-- Voice entry: microphone button in a table, say the column and the value.
-- Cloud backup: Settings > Backup (requires sign-in).
-- Shared tables: share button > Invite, edit the same table together.
-- Selective PDF/CSV and CSV import.
+- Voice entry in a table.
+- Cloud backup (Settings > Cloud Backup, requires an account).
+- Shared tables you own (requires an account).
+- Table reminders (bell button in a table).
+- Selective PDF/CSV export and CSV import.
 - Tally summary.
-- NEW in 2.2.0, table reminders: bell button in a table's top bar. Choose the time, text and repeat (once, daily, weekly, monthly). If the app is not opened, the reminder repeats up to 3 times, one hour apart. Tapping the notification opens that table. Notification permission is asked only on the first tap of the bell.
+
+Premium status is read from our server, which verifies the purchase with Apple.
 
 Thank you.
