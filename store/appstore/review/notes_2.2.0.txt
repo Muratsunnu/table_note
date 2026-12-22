@@ -1,0 +1,31 @@
+Hello, thank you for reviewing Table Note 2.2.0 (build 16).
+
+CHANGE FOR GUIDELINE 5.1.1(v)
+Buying or restoring Premium no longer requires an account. Without an account the purchase works on this device. Creating an account is optional: it only lets Premium work on the user's other devices (link "Create an account to use Premium on other devices" on the Premium screen, or Settings > Account).
+
+DEMO ACCOUNTS (optional, Settings > Account > Email)
+1) Free account: muratstudioapp@gmail.com (password in the Password field).
+2) Premium account: muratsunnu.dev@gmail.com (same password). We granted it complimentary Premium on our server, without an in-app purchase, so all Premium features can be seen without buying.
+You can also test everything, including the purchase, without signing in.
+
+FREE FEATURES
+- Tables with typed columns (text, number, date, time, row number, phone, fixed value, formula), or start from a template. Totals are calculated automatically.
+- Search, filter and sort inside a table.
+- Tally / attendance sheets.
+- Zoomable overview of a table or tally (expand button in the top bar).
+- Join a shared table with a code (side menu > Join a table).
+- PDF and CSV export, home screen widget.
+- Limits: 5 tables, 5 tallies, 3 templates. Devices that already had data from a version before these limits keep no limits on tables, tallies and templates.
+
+PREMIUM (monthly or yearly auto-renewable subscription, Settings > Table Note Premium)
+- Unlimited tables, tallies and templates.
+- Voice entry in a table.
+- Cloud backup (Settings > Cloud Backup, requires an account).
+- Shared tables you own (requires an account).
+- Table reminders (bell button in a table).
+- Selective PDF/CSV export and CSV import.
+- Tally summary.
+
+Premium status is read from our server, which verifies the purchase with Apple.
+
+Thank you.
