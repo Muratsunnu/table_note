@@ -18,6 +18,10 @@ enum PurchaseProblem {
   /// Mağaza ödemeyi aldı ama sunucu doğrulayamadı; satın alma kaybolmaz.
   verification,
 
+  /// Abonelik başka bir hesaba bağlı; misafir oturumuna geçmez. Kişi o
+  /// hesapla giriş yapmalı.
+  ownedByAccount,
+
   /// Mağazadan ya da başka bir yerden gelen hata.
   other,
 }
@@ -34,6 +38,9 @@ class SubscriptionProvider extends ChangeNotifier {
   StreamSubscription<List<PurchaseDetails>>? _purchaseSubscription;
   AuthProvider _auth;
   String? _authUserId;
+  // Hesap açılınca misafirken alınan aboneliğin taşınması için: bir önceki
+  // kimlik misafir miydi.
+  bool _authIsGuest = false;
   bool _disposed = false;
   List<PlanOffer> _plans = const [];
   bool _isPremium = false;
@@ -58,6 +65,7 @@ class SubscriptionProvider extends ChangeNotifier {
   }) : _billing = billing ?? BillingService(),
        _entitlements = entitlements ?? EntitlementService() {
     _authUserId = _auth.user?.id;
+    _authIsGuest = _auth.isAnonymous;
     _purchaseSubscription = _billing.purchases.listen(
       _handlePurchases,
       onError: (Object error) {
@@ -107,9 +115,10 @@ class SubscriptionProvider extends ChangeNotifier {
     return completed;
   }
 
-  // Misafir oturumu hesap degildir: abonelik ona baglanirsa uygulama
-  // silinince kaybolan bir kimlikte kalir.
-  bool get requiresSignIn => !_auth.hasAccount;
+  /// Hesap yok: satın alma yine yapılır (App Store 5.1.1(v) hesap
+  /// istenmesine izin vermez), ekran yalnızca hesabın faydasını söyler.
+  /// Misafirken alınan Premium o cihazda kalır; hesap açılınca hesaba geçer.
+  bool get suggestsAccount => !_auth.hasAccount;
 
   /// Mağazanın sunduğu paketler, fiyatlarıyla. Mağazaya ulaşılamadıysa
   /// boştur; uygulama kendi başına fiyat göstermez.
@@ -153,7 +162,9 @@ class SubscriptionProvider extends ChangeNotifier {
 
   void _fail(Object? error, {bool verifying = false}) {
     _errorMessage = error?.toString() ?? 'unknown';
-    _problem = _isNetworkError(error)
+    _problem = error is PurchaseOwnedByAccount
+        ? PurchaseProblem.ownedByAccount
+        : _isNetworkError(error)
         ? PurchaseProblem.network
         : verifying
         ? PurchaseProblem.verification
@@ -173,8 +184,12 @@ class SubscriptionProvider extends ChangeNotifier {
 
   void updateAuth(AuthProvider auth) {
     _auth = auth;
+    final wasGuest = _authIsGuest;
+    _authIsGuest = auth.isAnonymous;
     final userId = auth.user?.id;
     if (_authUserId == userId) return;
+    // Misafirken Premium alan kişi hesap açtı ya da hesabına girdi.
+    final carryOver = _isPremium && wasGuest && auth.hasAccount;
     _authUserId = userId;
     _apply(const Entitlement(isPremium: false));
     _errorMessage = null;
@@ -182,8 +197,37 @@ class SubscriptionProvider extends ChangeNotifier {
     scheduleMicrotask(() async {
       if (_disposed || _authUserId != userId) return;
       notifyListeners();
-      if (userId != null) await refreshEntitlement();
+      if (userId == null) return;
+      await refreshEntitlement();
+      if (carryOver) await _carryOverGuestPurchase(userId);
     });
+  }
+
+  /// Misafirken alınan abonelik hesaba geçer: mağaza satın almayı yeniden
+  /// bildirir, sunucu onu yeni hesaba yazar. Kişiye bir şey sorulmaz;
+  /// geri yükleme düğmesine basması gerekmez. Hesabın zaten Premium'u
+  /// varsa dokunulmaz.
+  Future<void> _carryOverGuestPurchase(String userId) async {
+    if (_disposed || _authUserId != userId || _isPremium) return;
+    try {
+      await _billing.restore();
+    } catch (error) {
+      // Kişi geri yükleme düğmesiyle yine taşıyabilir.
+      debugPrint('Misafir aboneliği hesaba taşınamadı: $error');
+    }
+  }
+
+  /// Satın alma sunucuda bir kimliğe yazılır. Hesap yoksa sessizce misafir
+  /// oturumu açılır; kişi form görmez, e-posta vermez.
+  Future<bool> _ensureSession() async {
+    if (_auth.isSignedIn) return true;
+    if (!await _auth.ensureAnonymousSession() || _auth.user == null) {
+      _fail(_auth.errorMessage ?? 'session_unavailable');
+      return false;
+    }
+    _authUserId = _auth.user!.id;
+    _authIsGuest = _auth.isAnonymous;
+    return true;
   }
 
   Future<void> _initialize() async {
@@ -239,11 +283,12 @@ class SubscriptionProvider extends ChangeNotifier {
   }
 
   Future<bool> startPurchase(PlanOffer plan) async {
-    if (_isLoading || !_auth.hasAccount || showsSamplePlans) return false;
+    if (_isLoading || showsSamplePlans) return false;
     _isLoading = true;
     _errorMessage = null;
     notifyListeners();
     try {
+      if (!await _ensureSession()) return false;
       return await _billing.purchase(plan.product);
     } catch (error) {
       _fail(error);
@@ -259,6 +304,11 @@ class SubscriptionProvider extends ChangeNotifier {
     _errorMessage = null;
     notifyListeners();
     try {
+      if (!await _ensureSession()) {
+        _isLoading = false;
+        notifyListeners();
+        return;
+      }
       await _billing.restore();
     } catch (error) {
       _fail(error);

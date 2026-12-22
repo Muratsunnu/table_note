@@ -23,7 +23,7 @@ class _Subscription extends ChangeNotifier implements SubscriptionProvider {
   @override
   bool get isLoading => false;
   @override
-  bool get requiresSignIn => false;
+  bool get suggestsAccount => false;
   @override
   bool get isVerifying => false;
   @override

@@ -1,4 +1,5 @@
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'supabase_service.dart';
 
@@ -7,6 +8,14 @@ class Entitlement {
   final DateTime? validUntil;
 
   const Entitlement({required this.isPremium, this.validUntil});
+}
+
+/// Abonelik başka bir hesaba bağlı; sunucu onu misafir oturumuna taşımaz.
+class PurchaseOwnedByAccount implements Exception {
+  const PurchaseOwnedByAccount();
+
+  @override
+  String toString() => 'owned_by_account';
 }
 
 class EntitlementService {
@@ -59,14 +68,25 @@ class EntitlementService {
     }
     final userId = client.auth.currentUser!.id;
 
-    final response = await client.functions.invoke(
-      'verify-google-play-purchase',
-      body: {
-        'productId': productId,
-        'verificationData': verificationData,
-        'source': source,
-      },
-    );
+    final FunctionResponse response;
+    try {
+      response = await client.functions.invoke(
+        'verify-google-play-purchase',
+        body: {
+          'productId': productId,
+          'verificationData': verificationData,
+          'source': source,
+        },
+      );
+    } on FunctionException catch (error) {
+      if (_ownedByAccount(error.status, error.details)) {
+        throw const PurchaseOwnedByAccount();
+      }
+      rethrow;
+    }
+    if (_ownedByAccount(response.status, response.data)) {
+      throw const PurchaseOwnedByAccount();
+    }
     if (response.status < 200 || response.status >= 300) {
       throw StateError('Satın alma sunucuda doğrulanamadı.');
     }
@@ -79,6 +99,9 @@ class EntitlementService {
     await _cache(userId, isPremium ? validUntil : null);
     return Entitlement(isPremium: isPremium, validUntil: validUntil);
   }
+
+  static bool _ownedByAccount(int status, Object? body) =>
+      status == 409 && body is Map && body['code'] == 'owned_by_account';
 
   Future<void> _cache(String userId, DateTime? validUntil) async {
     final preferences = await SharedPreferences.getInstance();

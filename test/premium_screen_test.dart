@@ -5,7 +5,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:provider/provider.dart';
 import 'package:table_note/l10n/app_localizations.dart';
-import 'package:table_note/l10n/auth_localizations.dart';
 import 'package:table_note/models/plan_offer.dart';
 import 'package:table_note/providers/auth_provider.dart';
 import 'package:table_note/providers/subscription_provider.dart';
@@ -19,10 +18,7 @@ class _FakeSubscription extends ChangeNotifier implements SubscriptionProvider {
   int reloads = 0;
 
   bool premium = false;
-  bool needsSignIn = false;
-  // Girilen hesabın aboneliği zaten varsa girişten sonra Premium çıkar.
-  bool premiumAccount = false;
-  int refreshes = 0;
+  bool noAccount = false;
   bool verifying = false;
   bool pending = false;
   bool completed = false;
@@ -55,13 +51,7 @@ class _FakeSubscription extends ChangeNotifier implements SubscriptionProvider {
   @override
   bool get isLoading => false;
   @override
-  bool get requiresSignIn => needsSignIn;
-  @override
-  Future<void> refreshEntitlement({bool notify = true}) async {
-    refreshes++;
-    premium = premiumAccount;
-    notifyListeners();
-  }
+  bool get suggestsAccount => noAccount;
 
   @override
   bool get showsSamplePlans => false;
@@ -209,14 +199,11 @@ void main() {
     expect(find.text(_en.trialBadge(14)), findsOneWidget);
     expect(find.text(_en.savingBadge(48)), findsOneWidget);
     expect(find.text(_en.startTrial(14)), findsOneWidget);
-    // Ne zaman, ne kadar ücretleneceği düğmeden önce açıkça yazar.
-    expect(find.text(_en.trialTodayText), findsOneWidget);
-    expect(find.text(_en.trialChargeLabel(14)), findsOneWidget);
+    // Ne zaman, ne kadar ücretleneceği düğmenin altında tek satırda yazar.
     expect(
-      find.text(_en.trialChargeText('₺249,99', _en.perYear)),
+      find.text(_en.trialTerms(14, '₺249,99', _en.perYear, 'Google Play')),
       findsOneWidget,
     );
-    expect(find.text(_en.trialCancelText('Google Play')), findsOneWidget);
     expect(find.text(_en.premiumKeepsData), findsOneWidget);
   });
 
@@ -238,70 +225,110 @@ void main() {
       findsOneWidget,
     );
     // Denemesi olmayan pakette "bugün ödeme alınmaz" yazmaz.
-    expect(find.text(_en.trialTodayText), findsNothing);
+    expect(
+      find.text(_en.trialTerms(7, '₺199,99', _en.perYear, 'Google Play')),
+      findsNothing,
+    );
 
     await tester.tap(find.byKey(const ValueKey('plan-buy')));
     await tester.pumpAndSettle();
     expect(subscription.bought, [PlanPeriod.monthly]);
   });
 
-  // Hesabı olmayan kişi: giriş, ardından kaldığı yerden satın alma.
-  Future<_FakeAuth> buyWithoutAccount(WidgetTester tester) async {
-    final auth = _FakeAuth();
-    addTearDown(auth.dispose);
-    // Gerçekte bu bağı ProxyProvider kurar.
-    auth.addListener(() {
-      subscription
-        ..needsSignIn = !auth.signedIn
-        ..notifyListeners();
-    });
-    await open(tester, auth: auth);
-
-    expect(find.text(_en.signInToSubscribeHint), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('plan-buy')));
-    await tester.pumpAndSettle();
-    expect(find.byType(AccountScreen), findsOneWidget);
-    // Henüz hiçbir şey satın alınmadı.
-    expect(subscription.bought, isEmpty);
-
-    await tester.enterText(find.byKey(const ValueKey('email')), 'a@b.co');
-    await tester.enterText(find.byKey(const ValueKey('password')), 'secret1');
-    await tester.tap(find.widgetWithText(FilledButton, _en.authText('login')));
-    await tester.pumpAndSettle();
-    return auth;
-  }
-
-  testWidgets('after signing in, the purchase continues by itself', (
+  // App Store 5.1.1(v): satın almak için hesap istenmez. Hesap yalnızca
+  // önerilir; Premium'u diğer cihazlarda da açar.
+  testWidgets('without an account the purchase starts right away', (
     tester,
   ) async {
     subscription = _FakeSubscription()
-      ..needsSignIn = true
+      ..noAccount = true
       ..offers = [
         _offer(PlanPeriod.yearly, '₺199,99', 199.99, trial: 7),
         _offer(PlanPeriod.monthly, '₺29,99', 29.99),
       ];
+    await open(tester);
 
-    await buyWithoutAccount(tester);
+    expect(find.text(_en.startTrial(7)), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('plan-buy')));
+    await tester.pumpAndSettle();
 
-    // Hesap ekranı kapandı; kişi düğmeye bir kez daha basmadan mağazaya gitti.
     expect(find.byType(AccountScreen), findsNothing);
-    expect(subscription.refreshes, 1);
     expect(subscription.bought, [PlanPeriod.yearly]);
   });
 
-  testWidgets('an account that already has Premium is not charged again', (
+  testWidgets('an account is offered, not required', (tester) async {
+    subscription = _FakeSubscription()
+      ..noAccount = true
+      ..offers = [_offer(PlanPeriod.yearly, '₺199,99', 199.99, trial: 7)];
+    final auth = _FakeAuth();
+    addTearDown(auth.dispose);
+    await open(tester, auth: auth);
+
+    await tester.tap(find.byKey(const ValueKey('premium-account-hint')));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(AccountScreen), findsOneWidget);
+    expect(subscription.bought, isEmpty);
+  });
+
+  testWidgets('with an account the hint is gone', (tester) async {
+    subscription = _FakeSubscription()
+      ..offers = [_offer(PlanPeriod.yearly, '₺199,99', 199.99, trial: 7)];
+    await open(tester);
+
+    expect(find.byKey(const ValueKey('premium-account-hint')), findsNothing);
+  });
+
+  testWidgets('a subscription owned by an account says where it is', (
     tester,
   ) async {
     subscription = _FakeSubscription()
-      ..needsSignIn = true
-      ..premiumAccount = true
+      ..noAccount = true
+      ..failure = PurchaseProblem.ownedByAccount
       ..offers = [_offer(PlanPeriod.yearly, '₺199,99', 199.99, trial: 7)];
+    await open(tester);
 
-    await buyWithoutAccount(tester);
+    expect(find.text(_en.purchaseOwnedByAccount), findsOneWidget);
+  });
 
-    expect(find.byType(AccountScreen), findsNothing);
-    expect(subscription.bought, isEmpty);
-    expect(find.text(_en.premiumActive), findsOneWidget);
+  testWidgets('narrow phone, large text: nothing overflows', (tester) async {
+    subscription = _FakeSubscription()
+      ..noAccount = true
+      ..failure = PurchaseProblem.ownedByAccount
+      ..offers = [
+        _offer(PlanPeriod.yearly, '₺199,99', 199.99, trial: 7),
+        _offer(PlanPeriod.monthly, '₺29,99', 29.99),
+      ];
+    tester.view.physicalSize = const Size(320, 4000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    addTearDown(subscription.dispose);
+    for (final locale in const [Locale('tr'), Locale('en')]) {
+      await tester.pumpWidget(
+        ChangeNotifierProvider<SubscriptionProvider>.value(
+          value: subscription,
+          child: MaterialApp(
+            locale: locale,
+            supportedLocales: const [Locale('tr'), Locale('en')],
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: const TextScaler.linear(2)),
+              child: child!,
+            ),
+            home: const PremiumScreen(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
   });
 
   testWidgets('while the purchase is verified the button waits', (

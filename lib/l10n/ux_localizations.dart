@@ -4,20 +4,12 @@ import 'app_localizations.dart';
 extension UxLocalizations on AppLocalizations {
   bool get _english => locale.languageCode == 'en';
 
-  String get switchTable => _english ? 'Switch table' : 'Tablo değiştir';
-  String get todayShort => _english ? 'Today' : 'Bugün';
   String get savingProgress => _english ? 'Saving…' : 'Kaydediliyor…';
   String get clear => _english ? 'Clear' : 'Temizle';
   String get advancedSettings =>
       _english ? 'Type and advanced settings' : 'Tür ve gelişmiş ayarlar';
   String get hideAdvancedSettings =>
       _english ? 'Hide settings' : 'Ayarları gizle';
-  String get voiceStepSpeak => _english ? 'Speak' : 'Konuş';
-  String get voiceStepReview => _english ? 'Review' : 'Kontrol et';
-  String get voiceStepAdd => _english ? 'Add' : 'Ekle';
-  String get voiceInstructions => _english
-      ? 'Say the column name, then its value.'
-      : 'Önce sütun adını, ardından değerini söyle.';
   String voiceExampleFor(String sentence) =>
       _english ? 'For example: “$sentence”' : 'Örneğin: “$sentence”';
   String get voiceExampleValue => _english ? 'example' : 'örnek';
@@ -43,12 +35,6 @@ extension UxLocalizations on AppLocalizations {
   String get numberOnly => _english
       ? 'Only a number can go here.'
       : 'Buraya yalnızca sayı yazılabilir.';
-  String get voiceTypeInstead => _english ? 'Enter manually' : 'Yazarak doldur';
-  String get voiceReviewHint => _english
-      ? 'Review the values, correct anything needed, then confirm.'
-      : 'Değerleri kontrol et, gerekiyorsa düzelt ve onayla.';
-  String get voiceReadyToReview =>
-      _english ? 'Ready to review' : 'Kontrol etmeye hazır';
   String get voiceFilledField =>
       _english ? 'Filled from speech' : 'Konuşmadan dolduruldu';
   String get rowSaveFailed => _english

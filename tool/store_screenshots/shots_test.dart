@@ -247,7 +247,7 @@ class _Paywall extends ChangeNotifier implements SubscriptionProvider {
   @override
   bool get hasPendingPurchase => false;
   @override
-  bool get requiresSignIn => false;
+  bool get suggestsAccount => false;
   @override
   bool get showsSamplePlans => false;
   @override

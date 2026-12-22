@@ -301,6 +301,32 @@ Deno.serve(async (request) => {
       .map((byte) => byte.toString(16).padStart(2, "0"))
       .join("");
 
+    // Ayni abonelik baska bir kimlikte olabilir: misafirken alinip sonra hesap
+    // acilmis ya da baska hesaba girilmis. Satin almak icin hesap istenmez
+    // (App Store 5.1.1(v)); misafirin aboneligi hesaba gecer, hesaplar
+    // arasinda son geri yukleyen alir. Hesaba bagli abonelik misafire gecmez:
+    // hesap sahibi diger cihazlarinda Premium'u kaybetmesin.
+    const caller = userData.user;
+    const { data: holder, error: holderError } = await admin
+      .from("subscriptions")
+      .select("user_id")
+      .eq("purchase_token_hash", tokenHash)
+      .maybeSingle();
+    if (holderError) throw holderError;
+    if (holder && holder.user_id !== caller.id) {
+      const { data: holderData } = await admin.auth.admin.getUserById(holder.user_id);
+      const holderIsAccount = holderData?.user != null && !holderData.user.is_anonymous;
+      if (holderIsAccount && caller.is_anonymous) {
+        return json({ error: "Subscription belongs to an account", code: "owned_by_account" }, 409);
+      }
+      const { error: moveError } = await admin
+        .from("subscriptions")
+        .delete()
+        .eq("purchase_token_hash", tokenHash)
+        .eq("user_id", holder.user_id);
+      if (moveError) throw moveError;
+    }
+
     const { error: upsertError } = await admin.from("subscriptions").upsert({
       user_id: userData.user.id,
       platform: source,

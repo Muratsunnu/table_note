@@ -81,7 +81,6 @@ class TableProvider extends ChangeNotifier {
         _ => term(clause),
       },
   ].join(', ');
-  List<int> get filteredRowIndices => _filteredRowIndices;
 
   // Filtrelenmiş satırları döndür
   List<List<String>> get filteredRows {
@@ -330,14 +329,6 @@ class TableProvider extends ChangeNotifier {
     } else {
       _sorts.remove(table.id);
     }
-    notifyListeners();
-    _saveSorts();
-  }
-
-  void clearSort() {
-    final table = currentTable;
-    if (table == null) return;
-    if (_sorts.remove(table.id) == null) return;
     notifyListeners();
     _saveSorts();
   }

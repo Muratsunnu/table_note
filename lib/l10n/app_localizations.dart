@@ -24,7 +24,6 @@ class AppLocalizations {
   }
 
   // ============== GENEL ==============
-  String get appTitle => _t('appTitle');
   String get cancel => _t('cancel');
   String get save => _t('save');
   String get delete => _t('delete');
@@ -33,8 +32,6 @@ class AppLocalizations {
   String get create => _t('create');
   String get add => _t('add');
   String get update => _t('update');
-  String get yes => _t('yes');
-  String get no => _t('no');
   String get error => _t('error');
   String get success => _t('success');
   String get search => _t('search');
@@ -43,13 +40,10 @@ class AppLocalizations {
   String get language => _t('language');
   String get turkish => _t('turkish');
   String get english => _t('english');
-  String get languageSettings => _t('languageSettings');
-  String get selectLanguage => _t('selectLanguage');
   String get appearance => _t('appearance');
   String get darkTheme => _t('darkTheme');
   String get darkThemeDescription => _t('darkThemeDescription');
   String get menu => _t('menu');
-  String get openMenuToCreate => _t('openMenuToCreate');
   String get skip => _t('skip');
   String get continueLabel => _t('continueLabel');
   String get startUsing => _t('startUsing');
@@ -111,23 +105,19 @@ class AppLocalizations {
       _t('savingBadge').replaceAll('{percent}', '$percent');
   String startTrial(int days) => _t('startTrial').replaceAll('{days}', '$days');
   String get subscribeNow => _t('subscribeNow');
-  String get trialTodayLabel => _t('trialTodayLabel');
-  String get trialTodayText => _t('trialTodayText');
-  String trialChargeLabel(int days) =>
-      _t('trialChargeLabel').replaceAll('{days}', '$days');
-  String trialChargeText(String price, String unit) => _t(
-    'trialChargeText',
-  ).replaceAll('{price}', price).replaceAll('{unit}', unit);
-  String get trialCancelLabel => _t('trialCancelLabel');
-  String trialCancelText(String store) =>
-      _t('trialCancelText').replaceAll('{store}', store);
+  String trialTerms(int days, String price, String unit, String store) =>
+      _t('trialTerms')
+          .replaceAll('{days}', '$days')
+          .replaceAll('{price}', price)
+          .replaceAll('{unit}', unit)
+          .replaceAll('{store}', store);
   String renewalTerms(String price, String unit, String store) =>
       _t('renewalTerms')
           .replaceAll('{price}', price)
           .replaceAll('{unit}', unit)
           .replaceAll('{store}', store);
   String get premiumKeepsData => _t('premiumKeepsData');
-  String get signInToSubscribeHint => _t('signInToSubscribeHint');
+  String get premiumAccountHint => _t('premiumAccountHint');
   String get priceUnavailable => _t('priceUnavailable');
   String get retry => _t('retry');
   String get billingPreparing => _t('billingPreparing');
@@ -143,14 +133,12 @@ class AppLocalizations {
   String manageSubscriptionFailed(String store) =>
       _t('manageSubscriptionFailed').replaceAll('{store}', store);
   String get restorePurchases => _t('restorePurchases');
-  String get signInToSubscribe => _t('signInToSubscribe');
+  String get purchaseOwnedByAccount => _t('purchaseOwnedByAccount');
   String get purchaseNotVerified => _t('purchaseNotVerified');
   String get purchaseNoConnection => _t('purchaseNoConnection');
   String get purchaseFailed => _t('purchaseFailed');
   String get account => _t('account');
   String get noAccountConnected => _t('noAccountConnected');
-  String get accountDescription => _t('accountDescription');
-  String get accountPreparing => _t('accountPreparing');
   String get onlineServicesUnavailable => _t('onlineServicesUnavailable');
   String get onlineServicesUnavailableDescription =>
       _t('onlineServicesUnavailableDescription');
@@ -158,7 +146,6 @@ class AppLocalizations {
   String get signOut => _t('signOut');
   String get signInWithGoogle => _t('signInWithGoogle');
   String get pleaseWait => _t('pleaseWait');
-  String get ok => _t('ok');
   String get cloudBackup => _t('cloudBackup');
   String get cloudBackupSubtitle => _t('cloudBackupSubtitle');
   String get backupComplete => _t('backupComplete');
@@ -167,10 +154,6 @@ class AppLocalizations {
   String get newCopy => _t('newCopy');
   String get overwrite => _t('overwrite');
   String get restoredToDevice => _t('restoredToDevice');
-  String get shareCode => _t('shareCode');
-  String shareCodeValidity(String code) =>
-      _t('shareCodeValidity').replaceAll('{code}', code);
-  String get addSharedTable => _t('addSharedTable');
   String get premiumRequired => _t('premiumRequired');
   String freeQuotaUsed(int used, int limit) => _t(
     'freeQuotaUsed',
@@ -201,12 +184,10 @@ class AppLocalizations {
     1 => _t('lastBackupYesterday'),
     _ => _t('lastBackupDaysAgo').replaceAll('{days}', '$days'),
   };
-  String get addShareCodeTooltip => _t('addShareCodeTooltip');
   String get noCloudBackup => _t('noCloudBackup');
   String get myBackup => _t('myBackup');
   String get sharedWithMe => _t('sharedWithMe');
   String get voiceFill => _t('voiceFill');
-  String get voiceExample => _t('voiceExample');
   String get onDeviceRecognition => _t('onDeviceRecognition');
   String get preparingMicrophone => _t('preparingMicrophone');
   String get tapToSpeak => _t('tapToSpeak');
@@ -214,7 +195,6 @@ class AppLocalizations {
   String get stopListening => _t('stopListening');
   String get recognizedSpeech => _t('recognizedSpeech');
   String get recognizedSpeechHint => _t('recognizedSpeechHint');
-  String get offlineSpeechUnavailable => _t('offlineSpeechUnavailable');
   String get reviewFields => _t('reviewFields');
   String get confirmAndAdd => _t('confirmAndAdd');
 
@@ -223,8 +203,6 @@ class AppLocalizations {
   String get tablesTab => _t('tablesTab');
   String get importCsv => _t('importCsv');
   String get moreActions => _t('moreActions');
-  String get findTable => _t('findTable');
-  String get exportData => _t('exportData');
   String get newTable => _t('newTable');
   String get quickDuplicateColumn => _t('quickDuplicateColumn');
   String get quickNeedColumn => _t('quickNeedColumn');
@@ -277,7 +255,6 @@ class AppLocalizations {
   String get welcome => _t('welcome');
   String get createFirstTable => _t('createFirstTable');
   String get createTable => _t('createTable');
-  String get orSelectFromTemplates => _t('orSelectFromTemplates');
 
   // ============== CREATE TABLE ==============
   String get createNewTable => _t('createNewTable');
@@ -292,13 +269,11 @@ class AppLocalizations {
   String get addColumn => _t('addColumn');
   String get deleteColumn => _t('deleteColumn');
   String get tableNameEmpty => _t('tableNameEmpty');
-  String get atLeastOneColumn => _t('atLeastOneColumn');
   String formulaRequired(String n) =>
       _t('formulaRequired').replaceAll('{name}', n);
   String defaultValueRequired(String n) =>
       _t('defaultValueRequired').replaceAll('{name}', n);
   String get tableCreateFailed => _t('tableCreateFailed');
-  String get noTemplatesYet => _t('noTemplatesYet');
   String get createTableFromTemplate => _t('createTableFromTemplate');
 
   // ============== COLUMN TYPES ==============
@@ -406,7 +381,6 @@ class AppLocalizations {
   String get myTables => _t('myTables');
   String get selectOrCreateTable => _t('selectOrCreateTable');
   String get noTablesYet => _t('noTablesYet');
-  String get createYourFirstTable => _t('createYourFirstTable');
   String get switchToTable => _t('switchToTable');
   String get editStructure => _t('editStructure');
   String get deleteTable => _t('deleteTable');
@@ -432,15 +406,9 @@ class AppLocalizations {
   ).replaceAll('{n}', n.toString()).replaceAll('{m}', m.toString());
 
   // ============== EXPORT ==============
-  String get exportTitle => _t('exportTitle');
-  String get selectFormat => _t('selectFormat');
   String get csvDesc => _t('csvDesc');
   String get pdfDesc => _t('pdfDesc');
-  String fileCreated(String f) => _t('fileCreated').replaceAll('{format}', f);
-  String get shareWhatsApp => _t('shareWhatsApp');
-  String get selectAnotherFormat => _t('selectAnotherFormat');
   String get creatingFile => _t('creatingFile');
-  String get tableData => _t('tableData');
 
   // ============== TABLE SELECTOR ==============
   String get selectTable => _t('selectTable');
@@ -452,8 +420,6 @@ class AppLocalizations {
   String get searchTemplate => _t('searchTemplate');
   String get closeSearch => _t('closeSearch');
   String get typeTemplateName => _t('typeTemplateName');
-  String get noTemplatesCreated => _t('noTemplatesCreated');
-  String get saveFrequentStructures => _t('saveFrequentStructures');
   String get createNewTemplate => _t('createNewTemplate');
   String showingTemplates(int n, int m) => _t(
     'showingTemplates',
@@ -461,7 +427,6 @@ class AppLocalizations {
   String get deleteTemplate => _t('deleteTemplate');
   String deleteTemplateConfirm(String n) =>
       _t('deleteTemplateConfirm').replaceAll('{name}', n);
-  String get columnsLabel => _t('columnsLabel');
 
   // ============== CREATE/EDIT TEMPLATE ==============
   String get createNewTemplateTitle => _t('createNewTemplateTitle');
@@ -500,13 +465,10 @@ class AppLocalizations {
   // ============== MISC ==============
 
   // ============== TALLY ==============
-  String get tallyTable => _t('tallyTable');
   String get tallyEmptyTitle => _t('tallyEmptyTitle');
   String get tallyEmptySubtitle => _t('tallyEmptySubtitle');
   String get tallyItems => _t('tallyItems');
   String get tallyDays => _t('tallyDays');
-  String get tallySearchHint => _t('tallySearchHint');
-  String get tallyAddItemHint => _t('tallyAddItemHint');
   String get tallyAddItem => _t('tallyAddItem');
   String get tallyItemName => _t('tallyItemName');
   String get recordNameRequired => _t('recordNameRequired');
@@ -516,22 +478,14 @@ class AppLocalizations {
   String get tallyDeleteItem => _t('tallyDeleteItem');
   String tallyDeleteItemConfirm(String name) =>
       _t('tallyDeleteItemConfirm').replaceAll('{name}', name);
-  String get tallyTotalDays => _t('tallyTotalDays');
   String get tallyEmpty => _t('tallyEmpty');
-  String get tallyNameHint => _t('tallyNameHint');
   String get tallyDateRange => _t('tallyDateRange');
   String get tallyStartDate => _t('tallyStartDate');
   String get tallyEndDate => _t('tallyEndDate');
   String get tallyStatuses => _t('tallyStatuses');
   String get tallyAddStatus => _t('tallyAddStatus');
   String get tallyCreate => _t('tallyCreate');
-  String get tallyLabel => _t('tallyLabel');
-  String get tallyFullName => _t('tallyFullName');
-  String get tallyFullNameHint => _t('tallyFullNameHint');
-  String get tallySelectColor => _t('tallySelectColor');
-  String get tallyAtLeastOneStatus => _t('tallyAtLeastOneStatus');
   String get tallyTab => _t('tallyTab');
-  String get tallySwitch => _t('tallySwitch');
   String get tallyDeleteTable => _t('tallyDeleteTable');
   String get tallyTableName => _t('tallyTableName');
   String get tallyTableNameHint => _t('tallyTableNameHint');
@@ -553,8 +507,6 @@ class AppLocalizations {
   String get tallyUpdateFailed => _t('tallyUpdateFailed');
   String get tallyDeleteStatusWarning => _t('tallyDeleteStatusWarning');
   String get duplicateStatusCode => _t('duplicateStatusCode');
-  String get goToToday => _t('goToToday');
-  String get tallyTools => _t('tallyTools');
   String get overallSummary => _t('overallSummary');
   String get reorderRows => _t('reorderRows');
   String get searchPersonOrItem => _t('searchPersonOrItem');
@@ -580,7 +532,6 @@ class AppLocalizations {
   String get roleViewer => _t('roleViewer');
   String get roleEditor => _t('roleEditor');
   String roleLabel(String? role) => role == 'editor' ? roleEditor : roleViewer;
-  String get memberCanEdit => _t('memberCanEdit');
   String get requestEditAccess => _t('requestEditAccess');
   String get editAccessRequested => _t('editAccessRequested');
   String get requestEditAccessTitle => _t('requestEditAccessTitle');
@@ -609,10 +560,8 @@ class AppLocalizations {
   String get joinPasswordOptional => _t('joinPasswordOptional');
   String get yourName => _t('yourName');
   String get joinAction => _t('joinAction');
-  String get saveToCloud => _t('saveToCloud');
   String get syncSending => _t('syncSending');
   String get syncUpToDate => _t('syncUpToDate');
-  String get reviewConflicts => _t('reviewConflicts');
   String get conflictTitle => _t('conflictTitle');
   String get conflictExplainer => _t('conflictExplainer');
   String get conflictRowChanged => _t('conflictRowChanged');
@@ -630,8 +579,6 @@ class AppLocalizations {
   String get yourNameHint => _t('yourNameHint');
   String joinedTable(String name) =>
       _t('joinedTable').replaceAll('{name}', name);
-  String joiningTable(String name) =>
-      _t('joiningTable').replaceAll('{name}', name);
   String get joinPasswordRequired => _t('joinPasswordRequired');
   String get joinNameStepExplainer => _t('joinNameStepExplainer');
   String get sharedTableMembers => _t('sharedTableMembers');
@@ -679,7 +626,6 @@ class AppLocalizations {
   String get csvInvalid => _t('csvInvalid');
   String get csvImportedTable => _t('csvImportedTable');
   String get cloudOperationFailed => _t('cloudOperationFailed');
-  String get accountOperationFailed => _t('accountOperationFailed');
   String get exportFailed => _t('exportFailed');
 
   // ============== TALLY TEMPLATES ==============
@@ -697,7 +643,6 @@ class AppLocalizations {
   String get tallyNoTemplates => _t('tallyNoTemplates');
   String get tallyNoTemplatesHint => _t('tallyNoTemplatesHint');
   String get tallyCreateNewTemplate => _t('tallyCreateNewTemplate');
-  String get tallyFromTemplate => _t('tallyFromTemplate');
   String get tallyCreateFromTemplate => _t('tallyCreateFromTemplate');
   String tallyTemplateStatusItemCount(int s, int i) => _t(
     'tallyTemplateStatusItemCount',
@@ -707,7 +652,6 @@ class AppLocalizations {
 
   // ============== TÜRKÇE ==============
   static const Map<String, String> _tr = {
-    'appTitle': 'Table Note',
     'cancel': 'İptal',
     'save': 'Kaydet',
     'delete': 'Sil',
@@ -716,8 +660,6 @@ class AppLocalizations {
     'create': 'Oluştur',
     'add': 'Ekle',
     'update': 'Güncelle',
-    'yes': 'Evet',
-    'no': 'Hayır',
     'error': 'Hata',
     'success': 'Başarılı',
     'search': 'Ara',
@@ -726,13 +668,10 @@ class AppLocalizations {
     'language': 'Dil',
     'turkish': 'Türkçe',
     'english': 'English',
-    'languageSettings': 'Dil Ayarları',
-    'selectLanguage': 'Dil Seçin',
     'appearance': 'Görünüm',
     'darkTheme': 'Koyu Tema',
     'darkThemeDescription': 'Karanlık ortamlarda daha rahat kullanım',
     'menu': 'Menü',
-    'openMenuToCreate': 'Yeni tablo veya çetele için menüyü açın',
     'skip': 'Atla',
     'continueLabel': 'İleri',
     'startUsing': 'Kullanmaya Başla',
@@ -794,15 +733,10 @@ class AppLocalizations {
     'savingBadge': '%{percent} tasarruf',
     'startTrial': '{days} Gün Ücretsiz Dene',
     'subscribeNow': 'Abone ol',
-    'trialTodayLabel': 'Bugün',
-    'trialTodayText': 'Premium açılır, ödeme alınmaz.',
-    'trialChargeLabel': '{days} gün sonra',
-    'trialChargeText': '{price} çekilir; her {unit} kendiliğinden yenilenir.',
-    'trialCancelLabel': 'İstediğin zaman',
-    'trialCancelText':
-        '{store} aboneliklerinden iptal et. Deneme bitmeden 24 saat önce iptal edersen ücret alınmaz.',
+    'trialTerms':
+        '{days} gün ücretsiz, sonra {price}/{unit}. {store} üzerinden istediğin zaman iptal et.',
     'premiumKeepsData': 'Premium bitse de cihazındaki verilerin silinmez.',
-    'signInToSubscribeHint': 'Premium hesabına bağlanır; önce giriş yap.',
+    'premiumAccountHint': 'Hesap aç, Premium diğer cihazlarında da açılsın.',
     'renewalTerms':
         'Bugün {price}; her {unit} yenilenir. {store} üzerinden istediğin zaman iptal et.',
     'priceUnavailable': 'Fiyat şu anda mağazadan alınamıyor.',
@@ -820,16 +754,14 @@ class AppLocalizations {
     'manageSubscriptionFailed':
         '{store} açılamadı. Aboneliğini {store} uygulamasındaki Abonelikler bölümünden yönetebilirsin.',
     'restorePurchases': 'Satın Almaları Geri Yükle',
-    'signInToSubscribe': 'Giriş yap ve devam et',
+    'purchaseOwnedByAccount':
+        'Bu abonelik bir hesaba bağlı. O hesapla giriş yap.',
     'purchaseNotVerified':
         'Satın alma doğrulanamadı. Ödemen kaybolmaz; biraz sonra “Satın Almaları Geri Yükle”ye dokun.',
     'purchaseNoConnection': 'İnternete ulaşılamadı. Bağlantını kontrol et.',
     'purchaseFailed': 'İşlem tamamlanamadı. Biraz sonra tekrar dene.',
     'account': 'Hesap',
     'noAccountConnected': 'Bağlı hesap yok',
-    'accountDescription':
-        'Bulut yedekleme, paylaşım ve Premium erişimi için hesabını bağla.',
-    'accountPreparing': 'Hesap bağlantısı hazırlanıyor',
     'onlineServicesUnavailable': 'Çevrimiçi hizmet kullanılamıyor',
     'onlineServicesUnavailableDescription':
         'Hesap ve bulut özellikleri şu anda kullanılamıyor. Cihazdaki tablolar etkilenmez; çevrimdışı çalışmaya devam edebilirsin.',
@@ -837,7 +769,6 @@ class AppLocalizations {
     'signOut': 'Çıkış Yap',
     'signInWithGoogle': 'Google ile Giriş Yap',
     'pleaseWait': 'Lütfen bekleyin...',
-    'ok': 'Tamam',
     'cloudBackup': 'Bulut Yedekleme',
     'cloudBackupSubtitle': 'Elle yedekle, geri yükle ve paylaş',
     'backupComplete': 'Yedekleme tamamlandı.',
@@ -847,10 +778,6 @@ class AppLocalizations {
     'newCopy': 'Yeni kopya',
     'overwrite': 'Üzerine yaz',
     'restoredToDevice': 'Tablo cihaza geri yüklendi.',
-    'shareCode': 'Paylaşım kodu',
-    'shareCodeValidity':
-        '{code}\n\nKod 7 gün geçerli ve bir kez kullanılabilir.',
-    'addSharedTable': 'Paylaşılmış tabloyu ekle',
     'premiumRequired': 'Premium gerekli',
     'freeQuotaUsed': '{used}/{limit} ücretsiz',
     'freeQuotaFull': '{limit}/{limit} doldu · Premium\'la sınırsız',
@@ -880,12 +807,10 @@ class AppLocalizations {
     'lastBackupToday': 'Son yedekleme: bugün',
     'lastBackupYesterday': 'Son yedekleme: dün',
     'lastBackupDaysAgo': 'Son yedekleme: {days} gün önce',
-    'addShareCodeTooltip': 'Paylaşım kodu ekle',
     'noCloudBackup': 'Henüz bulut yedeği yok.',
     'myBackup': 'Benim yedeğim',
     'sharedWithMe': 'Benimle paylaşıldı',
     'voiceFill': 'Konuşarak Doldur',
-    'voiceExample': '“Ad defter, adet 3, not mavi kapaklı.”',
     'onDeviceRecognition': 'Cihazda işlenir · İnternet gerekmez',
     'preparingMicrophone': 'Mikrofon hazırlanıyor…',
     'tapToSpeak': 'Konuşmaya başlamak için dokun',
@@ -893,16 +818,12 @@ class AppLocalizations {
     'stopListening': 'Dinlemeyi bitir',
     'recognizedSpeech': 'Algılanan konuşma',
     'recognizedSpeechHint': 'Söylediklerin burada görünecek',
-    'offlineSpeechUnavailable':
-        'Bu cihazda çevrimdışı Türkçe konuşma modeli bulunamadı veya mikrofon izni verilmedi.',
     'reviewFields': 'Alanları kontrol et',
     'confirmAndAdd': 'Onayla ve Ekle',
     'tableNote': 'Table Note',
     'tablesTab': 'Tablolar',
     'importCsv': 'CSV İçe Aktar',
     'moreActions': 'Diğer işlemler',
-    'findTable': 'Tablo Bul',
-    'exportData': 'Çıktı Al',
     'newTable': 'Yeni Tablo',
     'quickDuplicateColumn': 'Bu adda bir sütun zaten var.',
     'quickNeedColumn': 'En az bir sütun ekle: + düğmesine bas.',
@@ -946,7 +867,6 @@ class AppLocalizations {
     'welcome': 'Hoş Geldiniz!',
     'createFirstTable': 'Verilerinizi düzenlemek için\nilk tablonuzu oluşturun',
     'createTable': 'Tablo Oluştur',
-    'orSelectFromTemplates': 'veya Şablonlardan Seç',
     'createNewTable': 'Yeni Tablo Oluştur',
     'manualCreate': 'Manuel Oluştur',
     'createFromTemplate': 'Şablondan Oluştur',
@@ -959,11 +879,9 @@ class AppLocalizations {
     'addColumn': 'Sütun Ekle',
     'deleteColumn': 'Sütunu Sil',
     'tableNameEmpty': 'Tablo adı boş olamaz',
-    'atLeastOneColumn': 'En az bir sütun eklemelisiniz',
     'formulaRequired': '{name} sütunu için formül girilmeli',
     'defaultValueRequired': '{name} sütunu için varsayılan değer girilmeli',
     'tableCreateFailed': 'Tablo oluşturulamadı',
-    'noTemplatesYet': 'Henüz şablon yok',
     'createTableFromTemplate': 'Şablondan Tablo Oluştur',
     'columnType': 'Sütun Tipi:',
     'normal': 'Normal',
@@ -1060,7 +978,6 @@ class AppLocalizations {
     'myTables': 'Tablolarım',
     'selectOrCreateTable': 'Tablo seçin veya yeni oluşturun',
     'noTablesYet': 'Henüz tablo yok',
-    'createYourFirstTable': 'İlk tablonuzu oluşturun',
     'switchToTable': 'Tabloya Geç',
     'editStructure': 'Yapıyı Düzenle',
     'deleteTable': 'Tabloyu Sil',
@@ -1077,15 +994,9 @@ class AppLocalizations {
     'active': 'Aktif',
     'totalNTables': 'Toplam {n} tablo',
     'showingNofM': '{n} / {m} tablo gösteriliyor',
-    'exportTitle': 'Çıktı Al',
-    'selectFormat': 'Format Seçin:',
     'csvDesc': 'Excel ve diğer uygulamalarda açılabilir',
     'pdfDesc': 'Yazdırılabilir profesyonel rapor',
-    'fileCreated': '{format} dosyası oluşturuldu!',
-    'shareWhatsApp': 'Paylaş (WhatsApp, Mail, vb.)',
-    'selectAnotherFormat': 'Başka format seç',
     'creatingFile': 'Dosya oluşturuluyor...',
-    'tableData': 'Tablo Verisi',
     'selectTable': 'Tablo Seç',
     'deleteTableConfirmFull':
         '{name} tablosunu silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.',
@@ -1093,15 +1004,11 @@ class AppLocalizations {
     'searchTemplate': 'Şablon Ara',
     'closeSearch': 'Aramayı Kapat',
     'typeTemplateName': 'Şablon adı yazın...',
-    'noTemplatesCreated': 'Henüz şablon oluşturmadınız',
-    'saveFrequentStructures':
-        'Sık kullandığınız tablo yapılarını şablon olarak kaydedin',
     'createNewTemplate': 'Yeni Şablon Oluştur',
     'showingTemplates': '{n} / {m} şablon gösteriliyor',
     'deleteTemplate': 'Şablonu Sil',
     'deleteTemplateConfirm':
         '{name} şablonunu silmek istediğinizden emin misiniz?',
-    'columnsLabel': 'Sütunlar:',
     'createNewTemplateTitle': 'Yeni Şablon Oluştur',
     'templateName': 'Şablon Adı',
     'templateCreate': 'Şablon Oluştur',
@@ -1127,13 +1034,10 @@ class AppLocalizations {
     'exportChange': 'Değiştir',
     'exportMore': 've {n} kayıt daha',
     'exportDates': 'Tarihler',
-    'tallyTable': 'Çetele Tablosu',
     'tallyEmptyTitle': 'Çetele Tablosu Yok',
     'tallyEmptySubtitle': 'Yeni tablo oluşturarak\nçetele tutmaya başlayın',
     'tallyItems': 'kayıt',
     'tallyDays': 'gün',
-    'tallySearchHint': 'Kayıt ara...',
-    'tallyAddItemHint': 'Kayıt eklemek için aşağıdaki butona dokunun',
     'tallyAddItem': 'Kayıt Ekle',
     'tallyItemName': 'Kayıt Adı',
     'recordNameRequired': 'Kayıt adı boş olamaz',
@@ -1143,22 +1047,14 @@ class AppLocalizations {
     'tallyDeleteItem': 'Kaydı Sil',
     'tallyDeleteItemConfirm':
         '"{name}" kaydını silmek istediğinizden emin misiniz?',
-    'tallyTotalDays': 'Toplam Gün',
     'tallyEmpty': 'Boş',
-    'tallyNameHint': 'Örn: Ocak 2026 Puantaj',
     'tallyDateRange': 'Tarih Aralığı',
     'tallyStartDate': 'Başlangıç',
     'tallyEndDate': 'Bitiş',
     'tallyStatuses': 'Durum Etiketleri',
     'tallyAddStatus': 'Durum Ekle',
     'tallyCreate': 'Çetele Oluştur',
-    'tallyLabel': 'Etiket',
-    'tallyFullName': 'Tam Ad',
-    'tallyFullNameHint': 'Örn: Çalıştı',
-    'tallySelectColor': 'Renk Seçin',
-    'tallyAtLeastOneStatus': 'En az bir durum etiketi tanımlamalısınız',
     'tallyTab': 'Çetele',
-    'tallySwitch': 'Çetele Değiştir',
     'tallyDeleteTable': 'Çeteleyi Sil',
     'tallyTableName': 'Çetele Adı',
     'tallyTableNameHint': 'Örn: Ocak 2026 Puantaj',
@@ -1182,8 +1078,6 @@ class AppLocalizations {
     'tallyDeleteStatusWarning':
         'Sildiğiniz durumların hücrelerdeki verileri de silinecek',
     'duplicateStatusCode': 'Aynı durum kodu birden fazla kullanılamaz.',
-    'goToToday': 'Bugüne git',
-    'tallyTools': 'Çetele araçları',
     'overallSummary': 'Genel özet',
     'reorderRows': 'Satırları sırala',
     'searchPersonOrItem': 'Kayıt ara',
@@ -1206,7 +1100,6 @@ class AppLocalizations {
     'shareMembersHistory': 'Katılanlar ve geçmiş',
     'roleViewer': 'Yalnızca görüntüler',
     'roleEditor': 'Düzenleyebilir',
-    'memberCanEdit': 'Düzenleme yetkisi',
     'requestEditAccess': 'Yetki iste',
     'editAccessRequested': 'Yetki talebi gönderildi',
     'requestEditAccessTitle': 'Düzenleme yetkisi iste',
@@ -1241,15 +1134,12 @@ class AppLocalizations {
     'joinPasswordOptional': 'Şifre (varsa)',
     'yourName': 'Adın',
     'joinAction': 'Katıl',
-    'joiningTable': '{name} tablosuna katılıyorsun.',
     'joinPasswordRequired':
         'Bu tablo şifreli. Paylaşan kişiden aldığın şifreyi gir.',
     'joinNameStepExplainer':
         'Bu tabloda görünecek adın. Aynı tabloda her ad yalnızca bir kişide olabilir.',
-    'saveToCloud': 'Buluta kaydet',
     'syncSending': 'Gönderiliyor…',
     'syncUpToDate': 'Bulutla eşit',
-    'reviewConflicts': 'İncele',
     'conflictTitle': 'Çakışan satırlar',
     'conflictExplainer':
         'Bu satırlar sen düzenlerken başkası tarafından da değiştirildi. Her biri için hangisinin kalacağını seç.',
@@ -1337,8 +1227,6 @@ class AppLocalizations {
     'csvImportedTable': 'CSV İçe Aktarma',
     'cloudOperationFailed':
         'Bulut işlemi tamamlanamadı. Bağlantını kontrol edip tekrar dene.',
-    'accountOperationFailed':
-        'Hesap işlemi tamamlanamadı. Bağlantını kontrol edip tekrar dene.',
     'exportFailed': 'Dosya oluşturulamadı. Lütfen tekrar dene.',
     'tallyTemplates': 'Çetele Şablonları',
     'tallyTemplateCreate': 'Şablon Oluştur',
@@ -1355,7 +1243,6 @@ class AppLocalizations {
     'tallyNoTemplatesHint':
         'Sık kullandığınız durum ve kayıtları şablon olarak kaydedin',
     'tallyCreateNewTemplate': 'Yeni Şablon Oluştur',
-    'tallyFromTemplate': 'Şablondan Oluştur',
     'tallyCreateFromTemplate': 'Şablondan Çetele Oluştur',
     'tallyTemplateStatusItemCount': '{s} durum • {i} kayıt',
     'tallyIncludeItems': 'Kayıtları da yükle',
@@ -1364,7 +1251,6 @@ class AppLocalizations {
 
   // ============== ENGLISH ==============
   static const Map<String, String> _en = {
-    'appTitle': 'Table Note',
     'cancel': 'Cancel',
     'save': 'Save',
     'delete': 'Delete',
@@ -1373,8 +1259,6 @@ class AppLocalizations {
     'create': 'Create',
     'add': 'Add',
     'update': 'Update',
-    'yes': 'Yes',
-    'no': 'No',
     'error': 'Error',
     'success': 'Success',
     'search': 'Search',
@@ -1383,13 +1267,10 @@ class AppLocalizations {
     'language': 'Language',
     'turkish': 'Türkçe',
     'english': 'English',
-    'languageSettings': 'Language Settings',
-    'selectLanguage': 'Select Language',
     'appearance': 'Appearance',
     'darkTheme': 'Dark Theme',
     'darkThemeDescription': 'More comfortable in low-light environments',
     'menu': 'Menu',
-    'openMenuToCreate': 'Open the menu to create a table or tally',
     'skip': 'Skip',
     'continueLabel': 'Next',
     'startUsing': 'Get Started',
@@ -1452,16 +1333,10 @@ class AppLocalizations {
     'savingBadge': 'Save {percent}%',
     'startTrial': 'Try {days} Days Free',
     'subscribeNow': 'Subscribe',
-    'trialTodayLabel': 'Today',
-    'trialTodayText': 'Premium unlocks. No payment is taken.',
-    'trialChargeLabel': 'After {days} days',
-    'trialChargeText':
-        'You are charged {price}. It renews automatically every {unit}.',
-    'trialCancelLabel': 'Anytime',
-    'trialCancelText':
-        'Cancel in your {store} subscriptions. Cancel 24 hours before the trial ends and you pay nothing.',
+    'trialTerms':
+        '{days} days free, then {price}/{unit}. Cancel anytime in {store}.',
     'premiumKeepsData': 'If Premium ends, the data on your device stays.',
-    'signInToSubscribeHint': 'Premium is tied to your account; sign in first.',
+    'premiumAccountHint': 'Create an account to use Premium on other devices.',
     'renewalTerms':
         '{price} today; renews every {unit}. Cancel anytime in {store}.',
     'priceUnavailable': 'The price is not available from the store right now.',
@@ -1478,7 +1353,8 @@ class AppLocalizations {
     'manageSubscriptionFailed':
         'Could not open {store}. You can manage your subscription in the Subscriptions section of the {store} app.',
     'restorePurchases': 'Restore Purchases',
-    'signInToSubscribe': 'Sign in to continue',
+    'purchaseOwnedByAccount':
+        'This subscription belongs to an account. Sign in to it.',
     'purchaseNotVerified':
         'Purchase could not be verified. Your payment is safe; tap “Restore Purchases” in a little while.',
     'purchaseNoConnection':
@@ -1487,9 +1363,6 @@ class AppLocalizations {
         'This could not be completed. Please try again in a little while.',
     'account': 'Account',
     'noAccountConnected': 'No account connected',
-    'accountDescription':
-        'Connect your account for cloud backup, sharing, and Premium access.',
-    'accountPreparing': 'Account connection is being prepared',
     'onlineServicesUnavailable': 'Online service unavailable',
     'onlineServicesUnavailableDescription':
         'Account and cloud features are currently unavailable. Your on-device tables are safe and you can continue working offline.',
@@ -1497,7 +1370,6 @@ class AppLocalizations {
     'signOut': 'Sign Out',
     'signInWithGoogle': 'Sign in with Google',
     'pleaseWait': 'Please wait...',
-    'ok': 'OK',
     'cloudBackup': 'Cloud Backup',
     'cloudBackupSubtitle': 'Back up, restore, and share manually',
     'backupComplete': 'Backup completed.',
@@ -1507,10 +1379,6 @@ class AppLocalizations {
     'newCopy': 'New copy',
     'overwrite': 'Overwrite',
     'restoredToDevice': 'The table was restored to this device.',
-    'shareCode': 'Share code',
-    'shareCodeValidity':
-        '{code}\n\nThe code is valid for 7 days and can be used once.',
-    'addSharedTable': 'Add shared table',
     'premiumRequired': 'Premium required',
     'freeQuotaUsed': '{used}/{limit} free',
     'freeQuotaFull': '{limit}/{limit} used · unlimited with Premium',
@@ -1538,12 +1406,10 @@ class AppLocalizations {
     'lastBackupToday': 'Last backup: today',
     'lastBackupYesterday': 'Last backup: yesterday',
     'lastBackupDaysAgo': 'Last backup: {days} days ago',
-    'addShareCodeTooltip': 'Add share code',
     'noCloudBackup': 'No cloud backups yet.',
     'myBackup': 'My backup',
     'sharedWithMe': 'Shared with me',
     'voiceFill': 'Fill by Voice',
-    'voiceExample': '“Name notebook, quantity 3, note blue cover.”',
     'onDeviceRecognition': 'Processed on device · No internet required',
     'preparingMicrophone': 'Preparing microphone…',
     'tapToSpeak': 'Tap to start speaking',
@@ -1551,16 +1417,12 @@ class AppLocalizations {
     'stopListening': 'Stop listening',
     'recognizedSpeech': 'Recognized speech',
     'recognizedSpeechHint': 'Your words will appear here',
-    'offlineSpeechUnavailable':
-        'Offline speech recognition is unavailable on this device or microphone permission was denied.',
     'reviewFields': 'Review the fields',
     'confirmAndAdd': 'Confirm and Add',
     'tableNote': 'Table Note',
     'tablesTab': 'Tables',
     'importCsv': 'Import CSV',
     'moreActions': 'More actions',
-    'findTable': 'Find Table',
-    'exportData': 'Export',
     'newTable': 'New Table',
     'quickDuplicateColumn': 'A column with this name already exists.',
     'quickNeedColumn': 'Add at least one column: press +.',
@@ -1604,7 +1466,6 @@ class AppLocalizations {
     'welcome': 'Welcome!',
     'createFirstTable': 'Create your first table\nto organize your data',
     'createTable': 'Create Table',
-    'orSelectFromTemplates': 'or Select from Templates',
     'createNewTable': 'Create New Table',
     'manualCreate': 'Manual Create',
     'createFromTemplate': 'From Template',
@@ -1617,11 +1478,9 @@ class AppLocalizations {
     'addColumn': 'Add Column',
     'deleteColumn': 'Delete Column',
     'tableNameEmpty': 'Table name cannot be empty',
-    'atLeastOneColumn': 'You must add at least one column',
     'formulaRequired': 'Formula is required for column {name}',
     'defaultValueRequired': 'Default value is required for column {name}',
     'tableCreateFailed': 'Failed to create table',
-    'noTemplatesYet': 'No templates yet',
     'createTableFromTemplate': 'Create Table from Template',
     'columnType': 'Column Type:',
     'normal': 'Normal',
@@ -1718,7 +1577,6 @@ class AppLocalizations {
     'myTables': 'My Tables',
     'selectOrCreateTable': 'Select or create a new table',
     'noTablesYet': 'No tables yet',
-    'createYourFirstTable': 'Create your first table',
     'switchToTable': 'Switch to Table',
     'editStructure': 'Edit Structure',
     'deleteTable': 'Delete Table',
@@ -1734,15 +1592,9 @@ class AppLocalizations {
     'active': 'Active',
     'totalNTables': 'Total {n} tables',
     'showingNofM': 'Showing {n} / {m} tables',
-    'exportTitle': 'Export',
-    'selectFormat': 'Select Format:',
     'csvDesc': 'Can be opened in Excel and other apps',
     'pdfDesc': 'Printable professional report',
-    'fileCreated': '{format} file created!',
-    'shareWhatsApp': 'Share (WhatsApp, Email, etc.)',
-    'selectAnotherFormat': 'Select another format',
     'creatingFile': 'Creating file...',
-    'tableData': 'Table Data',
     'selectTable': 'Select Table',
     'deleteTableConfirmFull':
         'Are you sure you want to delete {name}? This action cannot be undone.',
@@ -1750,14 +1602,10 @@ class AppLocalizations {
     'searchTemplate': 'Search Template',
     'closeSearch': 'Close Search',
     'typeTemplateName': 'Type template name...',
-    'noTemplatesCreated': 'No templates created yet',
-    'saveFrequentStructures':
-        'Save your frequently used table structures as templates',
     'createNewTemplate': 'Create New Template',
     'showingTemplates': '{n} / {m} templates shown',
     'deleteTemplate': 'Delete Template',
     'deleteTemplateConfirm': 'Are you sure you want to delete {name} template?',
-    'columnsLabel': 'Columns:',
     'createNewTemplateTitle': 'Create New Template',
     'templateName': 'Template Name',
     'templateCreate': 'Create Template',
@@ -1783,13 +1631,10 @@ class AppLocalizations {
     'exportChange': 'Change',
     'exportMore': 'and {n} more',
     'exportDates': 'Dates',
-    'tallyTable': 'Tally Table',
     'tallyEmptyTitle': 'No Tally Tables',
     'tallyEmptySubtitle': 'Create a new table\nto start tracking',
     'tallyItems': 'records',
     'tallyDays': 'days',
-    'tallySearchHint': 'Search records...',
-    'tallyAddItemHint': 'Tap the button below to add a record',
     'tallyAddItem': 'Add Record',
     'tallyItemName': 'Record Name',
     'recordNameRequired': 'Record name cannot be empty',
@@ -1798,22 +1643,14 @@ class AppLocalizations {
     'tallyRenameItem': 'Rename Record',
     'tallyDeleteItem': 'Delete Record',
     'tallyDeleteItemConfirm': 'Are you sure you want to delete "{name}"?',
-    'tallyTotalDays': 'Total Days',
     'tallyEmpty': 'Empty',
-    'tallyNameHint': 'e.g. January 2026 Attendance',
     'tallyDateRange': 'Date Range',
     'tallyStartDate': 'Start',
     'tallyEndDate': 'End',
     'tallyStatuses': 'Status Labels',
     'tallyAddStatus': 'Add Status',
     'tallyCreate': 'Create Tally',
-    'tallyLabel': 'Label',
-    'tallyFullName': 'Full Name',
-    'tallyFullNameHint': 'e.g. Worked',
-    'tallySelectColor': 'Select Color',
-    'tallyAtLeastOneStatus': 'You must define at least one status label',
     'tallyTab': 'Tally',
-    'tallySwitch': 'Switch Tally',
     'tallyDeleteTable': 'Delete Tally',
     'tallyTableName': 'Tally Name',
     'tallyTableNameHint': 'e.g. January 2026 Attendance',
@@ -1837,8 +1674,6 @@ class AppLocalizations {
     'tallyDeleteStatusWarning':
         'Data in cells using deleted statuses will be removed',
     'duplicateStatusCode': 'Each status code can only be used once.',
-    'goToToday': 'Go to today',
-    'tallyTools': 'Tally tools',
     'overallSummary': 'Overall summary',
     'reorderRows': 'Reorder rows',
     'searchPersonOrItem': 'Search records',
@@ -1861,7 +1696,6 @@ class AppLocalizations {
     'shareMembersHistory': 'Members and history',
     'roleViewer': 'View only',
     'roleEditor': 'Can edit',
-    'memberCanEdit': 'Edit access',
     'requestEditAccess': 'Request access',
     'editAccessRequested': 'Access requested',
     'requestEditAccessTitle': 'Request edit access',
@@ -1896,15 +1730,12 @@ class AppLocalizations {
     'joinPasswordOptional': 'Password (if any)',
     'yourName': 'Your name',
     'joinAction': 'Join',
-    'joiningTable': 'You are joining {name}.',
     'joinPasswordRequired':
         'This table has a password. Enter the one you were given.',
     'joinNameStepExplainer':
         'Your name in this table. Each name can belong to only one person here.',
-    'saveToCloud': 'Save to cloud',
     'syncSending': 'Sending…',
     'syncUpToDate': 'Up to date',
-    'reviewConflicts': 'Review',
     'conflictTitle': 'Conflicting rows',
     'conflictExplainer':
         'Someone else changed these rows while you were editing them. Choose which version to keep for each.',
@@ -1995,8 +1826,6 @@ class AppLocalizations {
     'csvImportedTable': 'CSV Import',
     'cloudOperationFailed':
         'The cloud operation could not be completed. Check your connection and try again.',
-    'accountOperationFailed':
-        'The account operation could not be completed. Check your connection and try again.',
     'exportFailed': 'The file could not be created. Please try again.',
     'tallyTemplates': 'Tally Templates',
     'tallyTemplateCreate': 'Create Template',
@@ -2013,7 +1842,6 @@ class AppLocalizations {
     'tallyNoTemplatesHint':
         'Save your frequently used statuses and records as templates',
     'tallyCreateNewTemplate': 'Create New Template',
-    'tallyFromTemplate': 'From Template',
     'tallyCreateFromTemplate': 'Create Tally from Template',
     'tallyTemplateStatusItemCount': '{s} statuses • {i} records',
     'tallyIncludeItems': 'Include records',

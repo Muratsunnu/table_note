@@ -213,9 +213,6 @@ class TableModel {
     rowIds = _alignIds(ids, rows.length);
   }
 
-  // Kolay erişim
-  List<String> get columnNames => columns.map((c) => c.name).toList();
-
   void touch() => updatedAt = DateTime.now();
 
   Map<String, dynamic> toJson() {

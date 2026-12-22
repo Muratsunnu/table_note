@@ -216,38 +216,6 @@ class FormulaService {
     return tokens;
   }
 
-  /// Formül geçerli mi kontrol et
-  static bool isValidFormula(String formula, List<ColumnModel> columns) {
-    try {
-      // Sütun referanslarını kontrol et
-      final columnPattern = RegExp(r'\{([^}]+)\}');
-      final matches = columnPattern.allMatches(formula);
-
-      for (final match in matches) {
-        final columnName = match.group(1);
-        final exists = columns.any((c) => c.name == columnName);
-        if (!exists) {
-          return false;
-        }
-      }
-
-      // Test hesaplaması yap
-      final testData = List.generate(columns.length, (i) => '1');
-      final result = calculate(formula, testData, columns);
-
-      return result != null;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  /// Formülde kullanılan sütunları bul
-  static List<String> getReferencedColumns(String formula) {
-    final columnPattern = RegExp(r'\{([^}]+)\}');
-    final matches = columnPattern.allMatches(formula);
-    return matches.map((m) => m.group(1)!).toList();
-  }
-
   /// Formülü okunabilir formata çevir
   static String formatFormula(String formula) {
     return formula

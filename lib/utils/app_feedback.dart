@@ -20,15 +20,6 @@ class AppFeedback {
     );
   }
 
-  static void showSuccess(BuildContext context, String message) {
-    _show(
-      context,
-      message,
-      icon: Icons.check_circle_outline_rounded,
-      color: AppTheme.successForeground,
-    );
-  }
-
   static void _show(
     BuildContext context,
     String message, {

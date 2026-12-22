@@ -40,7 +40,6 @@ class TallyProvider extends ChangeNotifier {
   int get currentIndex => _currentIndex;
   bool get isLoading => _isLoading;
   bool get hasTables => _tables.isNotEmpty;
-  String get itemSearchQuery => _itemSearchQuery;
   String get itemSearchText => _itemSearchText;
   bool get canUndo => _undoStack.isNotEmpty;
   bool get canRedo => _redoStack.isNotEmpty;

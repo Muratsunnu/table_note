@@ -23,9 +23,6 @@ class _PremiumScreenState extends State<PremiumScreen> {
   /// Seçili paket. Yıllık öndedir: hem ucuzu hem de denemesi olanı.
   PlanPeriod _selected = PlanPeriod.yearly;
 
-  // Girişten sonra hesabın aboneliğine bakılırken düğme bekler.
-  bool _continuing = false;
-
   SubscriptionProvider? _subscription;
 
   @override
@@ -67,31 +64,17 @@ class _PremiumScreenState extends State<PremiumScreen> {
       );
   }
 
-  /// Hesabı olmayan kişi önce giriş yapar; giriş bitince kaldığı yerden,
-  /// mağazanın satın alma penceresinden devam eder. Geri dönüp düğmeye bir
-  /// kez daha basması gerekmez.
+  /// Hesap gerekmez: oturum yoksa sağlayıcı sessizce misafir oturumu açar.
   Future<void> _buy(SubscriptionProvider subscription) async {
-    if (subscription.requiresSignIn) {
-      final signedIn = await Navigator.push<bool>(
-        context,
-        MaterialPageRoute(
-          builder: (_) => const AccountScreen(closeOnSignIn: true),
-        ),
-      );
-      if (signedIn != true || !mounted) return;
-      // Girilen hesabın aboneliği zaten olabilir; öyleyse yeniden satın
-      // aldırılmaz.
-      setState(() => _continuing = true);
-      try {
-        await subscription.refreshEntitlement();
-      } finally {
-        if (mounted) setState(() => _continuing = false);
-      }
-      if (!mounted || subscription.isPremium) return;
-    }
     final plan = subscription.plan(_selected) ?? subscription.plans.firstOrNull;
     if (plan != null) await subscription.startPurchase(plan);
   }
+
+  /// Hesap isteğe bağlıdır; Premium'u başka cihazlarda da açar.
+  Future<void> _openAccount() => Navigator.push<bool>(
+    context,
+    MaterialPageRoute(builder: (_) => const AccountScreen(closeOnSignIn: true)),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -234,7 +217,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
             const SizedBox(height: 16),
             ..._purchase(context, subscription),
             TextButton(
-              onPressed: subscription.isLoading || subscription.requiresSignIn
+              onPressed: subscription.isLoading
                   ? null
                   : subscription.restorePurchases,
               child: Text(loc.restorePurchases),
@@ -289,6 +272,8 @@ class _PremiumScreenState extends State<PremiumScreen> {
                   switch (problem) {
                     PurchaseProblem.network => loc.purchaseNoConnection,
                     PurchaseProblem.verification => loc.purchaseNotVerified,
+                    PurchaseProblem.ownedByAccount =>
+                      loc.purchaseOwnedByAccount,
                     PurchaseProblem.other => loc.purchaseFailed,
                   },
                   style: TextStyle(
@@ -396,31 +381,19 @@ class _PremiumScreenState extends State<PremiumScreen> {
         ],
       ),
       const SizedBox(height: 14),
-      // Ne zaman, ne kadar ücretleneceği düğmeden önce satır satır yazar.
-      if (trialDays != null) ...[
-        LedgerCard(
-          key: const ValueKey('plan-terms'),
-          children: [
-            _TermRow(label: loc.trialTodayLabel, text: loc.trialTodayText),
-            _TermRow(
-              label: loc.trialChargeLabel(trialDays),
-              text: loc.trialChargeText(selected.price, unit(selected)),
+      if (subscription.suggestsAccount) ...[
+        Center(
+          child: TextButton(
+            key: const ValueKey('premium-account-hint'),
+            style: TextButton.styleFrom(
+              visualDensity: VisualDensity.compact,
+              textStyle: const TextStyle(fontSize: 12.5),
             ),
-            _TermRow(
-              label: loc.trialCancelLabel,
-              text: loc.trialCancelText(store),
-            ),
-          ],
+            onPressed: _openAccount,
+            child: Text(loc.premiumAccountHint, textAlign: TextAlign.center),
+          ),
         ),
-        const SizedBox(height: 14),
-      ],
-      if (subscription.requiresSignIn) ...[
-        Text(
-          loc.signInToSubscribeHint,
-          textAlign: TextAlign.center,
-          style: small,
-        ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 4),
       ],
       // Onayı geciken ödeme: kişi beklediğini bilsin, yeniden denemesin.
       if (subscription.hasPendingPurchase) ...[
@@ -435,7 +408,6 @@ class _PremiumScreenState extends State<PremiumScreen> {
         // yoksa "bir şey olmadı" sanılıp yeniden basılır.
         onPressed:
             subscription.isLoading ||
-                _continuing ||
                 subscription.isVerifying ||
                 subscription.hasPendingPurchase
             ? null
@@ -453,69 +425,27 @@ class _PremiumScreenState extends State<PremiumScreen> {
                 ],
               )
             : Text(
-                subscription.isLoading || _continuing
+                subscription.isLoading
                     ? loc.billingPreparing
-                    : subscription.requiresSignIn
-                    ? loc.signInToSubscribe
                     : trialDays != null
                     ? loc.startTrial(trialDays)
                     : loc.subscribeNow,
               ),
       ),
       const SizedBox(height: 10),
-      if (trialDays == null) ...[
-        Text(
-          loc.renewalTerms(selected.price, unit(selected), store),
-          key: const ValueKey('plan-terms'),
-          textAlign: TextAlign.center,
-          style: small,
-        ),
-        const SizedBox(height: 6),
-      ],
+      // Ne zaman, ne kadar ücretleneceği düğmenin hemen altında tek satır.
+      // Fiyat paket satırında büyük durur; "ücretsiz" onu gölgede bırakmaz.
+      Text(
+        trialDays == null
+            ? loc.renewalTerms(selected.price, unit(selected), store)
+            : loc.trialTerms(trialDays, selected.price, unit(selected), store),
+        key: const ValueKey('plan-terms'),
+        textAlign: TextAlign.center,
+        style: small,
+      ),
+      const SizedBox(height: 6),
       Text(loc.premiumKeepsData, textAlign: TextAlign.center, style: small),
     ];
-  }
-}
-
-/// Deneme koşullarının bir satırı: solda ne zaman, sağda ne olacağı.
-class _TermRow extends StatelessWidget {
-  const _TermRow({required this.label, required this.text});
-
-  final String label;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: 112,
-            child: Text(
-              label,
-              style: TextStyle(
-                fontSize: 13.5,
-                fontWeight: FontWeight.w700,
-                color: colors.onSurface,
-              ),
-            ),
-          ),
-          Expanded(
-            child: Text(
-              text,
-              style: TextStyle(
-                fontSize: 13.5,
-                height: 1.35,
-                color: colors.onSurfaceVariant,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
   }
 }
 
@@ -621,12 +551,16 @@ class _PlanRow extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 10),
-              Text(
-                price,
-                style: TextStyle(
-                  fontSize: 15.5,
-                  fontWeight: FontWeight.w700,
-                  color: colors.onSurface,
+              // Büyük yazıda dar ekrana sığmayan fiyat alt satıra geçer.
+              Flexible(
+                child: Text(
+                  price,
+                  textAlign: TextAlign.end,
+                  style: TextStyle(
+                    fontSize: 15.5,
+                    fontWeight: FontWeight.w700,
+                    color: colors.onSurface,
+                  ),
                 ),
               ),
             ],

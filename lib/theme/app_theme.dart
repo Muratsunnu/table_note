@@ -10,18 +10,12 @@ class AppTheme {
 
   // Durum Renkleri
   static const Color success = Color(0xFF4CAF50);
-  static const Color successLight = Color(0xFFE8F5E9);
   static const Color successForeground = Color(0xFF1B5E20);
   static const Color warning = Color(0xFFFF9800);
-  static const Color warningLight = Color(0xFFFFF3E0);
   static const Color error = Color(0xFFEF5350);
-  static const Color errorLight = Color(0xFFFFEBEE);
   static const Color formula = Color(0xFF7E57C2);
-  static const Color formulaLight = Color(0xFFEDE7F6);
   static const Color teal = Color(0xFF26A69A);
-  static const Color tealLight = Color(0xFFE0F2F1);
   static const Color brown = Color(0xFF8D6E63);
-  static const Color brownLight = Color(0xFFEFEBE9);
 
   // Nötr Renkler
   static const Color white = Color(0xFFFFFFFF);
@@ -542,17 +536,6 @@ class AppTheme {
   );
 
   // Yardımcı Metotlar
-  static BoxDecoration get cardDecoration => BoxDecoration(
-    color: cardBackground,
-    borderRadius: BorderRadius.circular(12),
-    boxShadow: [
-      BoxShadow(
-        color: Colors.black.withValues(alpha: 0.05),
-        blurRadius: 10,
-        offset: const Offset(0, 2),
-      ),
-    ],
-  );
 
   static BoxDecoration gradientDecoration({double radius = 12}) =>
       BoxDecoration(
